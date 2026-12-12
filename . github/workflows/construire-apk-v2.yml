@@ -51,4 +51,5 @@ jobs:
         with:
           tag_name: apprendre-python-${{ github.run_number }}
           name: Apprendre Python (APK ${{ github.run_number }})
-          files: bin/*.apk
+          files: bin/*.apk 
+          
