@@ -37,12 +37,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer "cython==0.29.37" virtualenv setuptools
 
-      - name: Preparer le SDK Android
+      - name: Installer des build-tools stables (contournement du bug)
         run: |
-          buildozer -v android debug || true
-          SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0"
-          ls $SDK/build-tools
+          SDKM="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          SDKROOT="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDKROOT"
+          yes | "$SDKM" --sdk_root="$SDKROOT" "build-tools;37.0.0" || true
+          ls "$SDKROOT/build-tools"
 
       - name: Construire l'APK
         run: buildozer -v android debug
