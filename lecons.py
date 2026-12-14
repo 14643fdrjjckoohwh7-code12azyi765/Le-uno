@@ -1,0 +1,51 @@
+# Pour ajouter une leçon, copiez un bloc { ... }, et modifiez-le.
+LECONS = [
+    {
+        "titre": "1. Variables et types",
+        "cours": "Une variable garde une valeur.\n\nage = 17          # int\nprix = 2.5        # float\nnom = 'Awa'       # str\nok = True         # bool",
+        "exercice": "Échangez les valeurs de a et b.",
+        "solution": "a = 3\nb = 8\na, b = b, a\nprint(a, b)   # 8 3",
+    },
+    {
+        "titre": "2. Entrées et sorties",
+        "cours": "input() lit un texte, print() affiche.\nint() convertit un texte en entier.\n\nn = int(input('Nombre : '))\nprint('Vous avez saisi', n)",
+        "exercice": "Lisez deux entiers et affichez leur somme.",
+        "solution": "a = int(input('a = '))\nb = int(input('b = '))\nprint('Somme :', a + b)",
+    },
+    {
+        "titre": "3. Conditions",
+        "cours": "if, elif et else choisissent quoi exécuter.\nL'indentation est obligatoire.\n\nif x > 0:\n    print('positif')\nelse:\n    print('négatif ou nul')",
+        "exercice": "Dites si un nombre est pair ou impair.",
+        "solution": "n = int(input('n = '))\nif n % 2 == 0:\n    print('pair')\nelse:\n    print('impair')",
+    },
+    {
+        "titre": "4. Boucles",
+        "cours": "for répète un nombre connu de fois.\nwhile répète tant qu'une condition est vraie.\n\nfor i in range(3):\n    print(i)      # 0 1 2",
+        "exercice": "Affichez la table de multiplication de 7.",
+        "solution": "for i in range(1, 11):\n    print('7 x', i, '=', 7 * i)",
+    },
+    {
+        "titre": "5. Listes",
+        "cours": "Une liste contient plusieurs valeurs.\n\nnotes = [12, 15, 9]\nnotes.append(18)\nprint(notes[0], len(notes))",
+        "exercice": "Trouvez le maximum d'une liste sans utiliser max().",
+        "solution": "notes = [12, 15, 9, 18]\nplus_grand = notes[0]\nfor n in notes:\n    if n > plus_grand:\n        plus_grand = n\nprint(plus_grand)   # 18",
+    },
+    {
+        "titre": "6. Fonctions",
+        "cours": "Une fonction regroupe un code réutilisable.\n\ndef carre(x):\n    return x * x\n\nprint(carre(4))   # 16",
+        "exercice": "Écrivez la factorielle d'un entier positif ou nul.",
+        "solution": "def factorielle(n):\n    resultat = 1\n    for i in range(2, n + 1):\n        resultat *= i\n    return resultat\n\nprint(factorielle(5))   # 120",
+    },
+    {'titre': '7. Chaînes de caractères', 'cours': "s = 'Bonjour'\ns[0]        # 'B'\ns[-1]       # 'r'\ns.upper()   # 'BONJOUR'\nlen(s)      # 7", 'exercice': 'Vérifiez si un mot est un palindrome.', 'solution': "mot = 'radar'\nprint(mot == mot[::-1])   # True"},
+    {'titre': '8. Tuples et ensembles', 'cours': "Un tuple ne se modifie pas.\nUn set n'a pas de doublons.\n\nt = (3, 4)\ne = {1, 2, 2}   # {1, 2}", 'exercice': 'Trouvez les éléments communs à deux listes.', 'solution': 'a = [1, 2, 3]\nb = [2, 3, 4]\nprint(set(a) & set(b))   # {2, 3}'},
+    {'titre': '9. Dictionnaires', 'cours': "Un dictionnaire associe une clé à une valeur.\n\nages = {'Awa': 17}\nages['Ali'] = 18\nages.get('Eve', 0)   # 0", 'exercice': "Comptez chaque lettre d'un mot.", 'solution': "c = {}\nfor x in 'banane':\n    c[x] = c.get(x, 0) + 1\nprint(c)"},
+    {'titre': '10. Listes en compréhension', 'cours': 'Construire une liste en une ligne.\n\n[x * 2 for x in range(4)]   # [0, 2, 4, 6]', 'exercice': 'Listez les carrés des nombres pairs de 1 à 10.', 'solution': 'print([x*x for x in range(1, 11) if x % 2 == 0])'},
+    {'titre': '11. Modules', 'cours': 'import charge du code existant.\n\nimport math\nmath.sqrt(16)   # 4.0\nimport random\nrandom.randint(1, 6)', 'exercice': "Calculez l'aire d'un disque de rayon 3.", 'solution': 'import math\nprint(math.pi * 3 ** 2)   # 28.27...'},
+    {'titre': '12. Fichiers', 'cours': "with ferme le fichier automatiquement.\n\nwith open('a.txt', 'w') as f:\n    f.write('salut')", 'exercice': 'Écrivez 3 lignes dans un fichier puis comptez-les.', 'solution': "with open('n.txt', 'w') as f:\n    f.write('a\\nb\\nc\\n')\nwith open('n.txt') as f:\n    print(len(f.readlines()))   # 3"},
+    {'titre': '13. Exceptions', 'cours': "try/except gère les erreurs.\n\ntry:\n    n = int('abc')\nexcept ValueError:\n    print('pas un nombre')", 'exercice': 'Divisez deux nombres sans planter si b vaut 0.', 'solution': 'def diviser(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None'},
+    {'titre': '14. Classes', 'cours': "Une classe est un modèle d'objet.\n\nclass Chien:\n    def __init__(self, nom):\n        self.nom = nom", 'exercice': 'Créez une classe Rectangle avec son aire.', 'solution': 'class Rectangle:\n    def __init__(self, l, h):\n        self.l, self.h = l, h\n    def aire(self):\n        return self.l * self.h\n\nprint(Rectangle(3, 4).aire())   # 12'},
+    {'titre': '15. Héritage', 'cours': 'Une classe peut reprendre une autre.\n\nclass B(A):\n    pass', 'exercice': "Un Chat hérite d'Animal et redéfinit cri().", 'solution': "class Animal:\n    def cri(self):\n        return '...'\n\nclass Chat(Animal):\n    def cri(self):\n        return 'Miaou'\n\nprint(Chat().cri())"},
+    {'titre': '16. Récursivité', 'cours': "Une fonction qui s'appelle elle-même.\nIl faut toujours un cas d'arrêt.", 'exercice': 'Calculez le n-ième terme de Fibonacci.', 'solution': 'def fib(n):\n    if n < 2:\n        return n\n    return fib(n-1) + fib(n-2)\n\nprint(fib(10))   # 55'},
+    {'titre': '17. Recherche', 'cours': 'La recherche dichotomique coupe en deux une liste triée.', 'exercice': 'Cherchez x et renvoyez sa position, ou -1.', 'solution': 'def chercher(t, x):\n    g, d = 0, len(t) - 1\n    while g <= d:\n        m = (g + d) // 2\n        if t[m] == x:\n            return m\n        if t[m] < x:\n            g = m + 1\n        else:\n            d = m - 1\n    return -1'},
+    {'titre': '18. Tri', 'cours': 'Trier range les valeurs en ordre.\n\nsorted([3, 1, 2])   # [1, 2, 3]', 'exercice': 'Codez le tri à bulles.', 'solution': 'def tri(t):\n    for i in range(len(t) - 1):\n        for j in range(len(t) - 1 - i):\n            if t[j] > t[j+1]:\n                t[j], t[j+1] = t[j+1], t[j]\n    return t'},
+]
